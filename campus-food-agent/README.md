@@ -1,10 +1,10 @@
-# 今天吃什麼：校園餐廳推薦 Agent（作業 2＋作業 3 強化）
+# 今天吃什麼：校園餐廳推薦 Agent
 
 用中文說「我吃素，朋友吃葷，想吃麵，100 元以內」，Agent 會把這句話轉成查詢條件，呼叫餐廳查詢工具，
-從 `data/restaurants.csv`（29 間三峽北大附近的餐廳）找出符合的店推薦給你。
-沒有給任何條件時，會把各類型有哪些店列出來讓你自己選。查不到就直說，不編餐廳。
+從 `data/restaurants.csv`（29 間三峽北大附近的餐廳）找出符合的店推薦。
+沒有給任何條件時，會把各類型有哪些店列出來自己選。查不到就直說，不編餐廳。
 
-## 給助教：怎麼跑（5 分鐘）
+## f怎麼跑（5 分鐘）
 
 先安裝 [Podman](https://podman.io)（Mac／Windows 要先 `podman machine init` 和 `podman machine start`），並準備一個支援 tool calling 的 OpenAI 相容 LLM 伺服器（見下方「需要準備」）。
 
@@ -21,7 +21,7 @@ podman run --rm campus-food-agent python -c "from src.tools import find_restaura
 ```
 應該會印出湘泊苑餐館的餛飩麵（`status` 是 `ok`）。
 
-**步驟 2：接 LLM 跑完整 Agent**（把網址和模型名稱換成你的 LLM；單一一行，Mac／Linux／Windows 都能貼）
+**步驟 2：接 LLM 跑完整 Agent**（
 
 ```bash
 podman run -it --rm -e LLM_BASE_URL=http://host.containers.internal:11434/v1 -e LLM_MODEL=qwen2.5:3b campus-food-agent
@@ -70,7 +70,7 @@ Containerfile       Podman 建置檔
 
 ## 需要準備
 
-1. 一個 OpenAI 相容的 LLM 伺服器（課程提供的、本機 Ollama、或雲端 API 都可以），
+1. 一個 OpenAI 相容的 LLM 伺服器，
    而且模型要支援 tool calling（function calling）。
 2. Podman。
 
