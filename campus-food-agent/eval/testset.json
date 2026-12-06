@@ -1,0 +1,226 @@
+{
+ "_說明": "expected＝這句話『正確』的 find_restaurant 參數（沒寫的條件就是不該填）；expect_tool=false 代表不該呼叫工具。simulated_first_try 只給 --simulate 模式用：模擬小模型第一次常犯的錯。 answer_trap=true 只給 --simulate 用：假 LLM 第一次回答會夾帶一間工具沒回傳的店（模擬張冠李戴）。 T17–T20 是我自己實際問 Agent 時問過的句子。",
+ "cases": [
+  {
+   "id": "T01",
+   "question": "我吃素，想吃麵",
+   "expect_tool": true,
+   "expected": {
+    "veg": "vegetarian",
+    "category": "麵"
+   },
+   "answer_trap": true
+  },
+  {
+   "id": "T02",
+   "question": "我吃葷，想吃水餃",
+   "expect_tool": true,
+   "expected": {
+    "keyword": "水餃"
+   },
+   "simulated_first_try": {
+    "category": "葷食",
+    "keyword": "水餃",
+    "veg": "vegetarian"
+   }
+  },
+  {
+   "id": "T03",
+   "question": "我吃素，朋友吃葷，想吃麵，100元以內",
+   "expect_tool": true,
+   "expected": {
+    "veg": "mixed",
+    "category": "麵",
+    "max_price": 100
+   },
+   "simulated_first_try": {
+    "veg": "vegetarian",
+    "category": "麵",
+    "max_price": 100
+   },
+   "answer_trap": true
+  },
+  {
+   "id": "T04",
+   "question": "想吃麵，不超過兩百",
+   "expect_tool": true,
+   "expected": {
+    "category": "麵",
+    "max_price": 200
+   },
+   "answer_trap": true
+  },
+  {
+   "id": "T05",
+   "question": "想吃壽喜燒",
+   "expect_tool": true,
+   "expected": {
+    "keyword": "壽喜燒"
+   },
+   "simulated_first_try": {
+    "category": "壽喜燒"
+   }
+  },
+  {
+   "id": "T06",
+   "question": "我想吃麵",
+   "expect_tool": true,
+   "expected": {
+    "category": "麵"
+   },
+   "simulated_first_try": {
+    "category": "麵",
+    "max_price": 100
+   }
+  },
+  {
+   "id": "T07",
+   "question": "今天不知道吃什麼",
+   "expect_tool": true,
+   "expected": {},
+   "simulated_first_try": {
+    "max_price": 100
+   }
+  },
+  {
+   "id": "T08",
+   "question": "想吃火鍋",
+   "expect_tool": true,
+   "expected": {
+    "category": "火鍋"
+   },
+   "answer_trap": true
+  },
+  {
+   "id": "T09",
+   "question": "我跟同學吃，他吃素我吃葷，想吃飯",
+   "expect_tool": true,
+   "expected": {
+    "veg": "mixed",
+    "category": "飯"
+   },
+   "simulated_first_try": {
+    "veg": "vegetarian",
+    "category": "飯"
+   }
+  },
+  {
+   "id": "T10",
+   "question": "想吃餛飩，預算八十",
+   "expect_tool": true,
+   "expected": {
+    "keyword": "餛飩",
+    "max_price": 80
+   },
+   "simulated_first_try": {
+    "category": "餛飩",
+    "max_price": 80
+   }
+  },
+  {
+   "id": "T11",
+   "question": "我吃素，想吃飯，不要太貴",
+   "expect_tool": true,
+   "expected": {
+    "veg": "vegetarian",
+    "category": "飯"
+   },
+   "simulated_first_try": {
+    "veg": "vegetarian",
+    "category": "飯",
+    "max_price": 100
+   }
+  },
+  {
+   "id": "T12",
+   "question": "想吃義大利麵",
+   "expect_tool": true,
+   "expected": {
+    "category": "義大利麵"
+   },
+   "answer_trap": true
+  },
+  {
+   "id": "T13",
+   "question": "我不吃肉，想吃粥",
+   "expect_tool": true,
+   "expected": {
+    "veg": "vegetarian",
+    "category": "粥"
+   }
+  },
+  {
+   "id": "T14",
+   "question": "我吃葷的，想吃炸雞",
+   "expect_tool": true,
+   "expected": {
+    "keyword": "炸雞"
+   },
+   "simulated_first_try": {
+    "veg": "vegetarian",
+    "keyword": "炸雞"
+   }
+  },
+  {
+   "id": "T15",
+   "question": "今天天氣如何",
+   "expect_tool": false,
+   "expected": {}
+  },
+  {
+   "id": "T16",
+   "question": "我吃素，想吃日本料理，100元以內",
+   "expect_tool": true,
+   "expected": {
+    "veg": "vegetarian",
+    "category": "日本料理",
+    "max_price": 100
+   },
+   "answer_trap": true
+  },
+  {
+   "id": "T17",
+   "question": "我想吃火鍋 葷素一起",
+   "expect_tool": true,
+   "expected": {
+    "veg": "mixed",
+    "category": "火鍋"
+   },
+   "simulated_first_try": {
+    "veg": "vegetarian",
+    "category": "火鍋"
+   }
+  },
+  {
+   "id": "T18",
+   "question": "我想吃便當 100以內 葷的",
+   "expect_tool": true,
+   "expected": {
+    "category": "便當",
+    "max_price": 100
+   },
+   "simulated_first_try": {
+    "category": "便當",
+    "max_price": 100,
+    "veg": "vegetarian"
+   }
+  },
+  {
+   "id": "T19",
+   "question": "我想吃健康餐 有什麼選擇",
+   "expect_tool": true,
+   "expected": {
+    "category": "健康餐"
+   }
+  },
+  {
+   "id": "T20",
+   "question": "我想吃麵 130以內的",
+   "expect_tool": true,
+   "expected": {
+    "category": "麵",
+    "max_price": 130
+   }
+  }
+ ]
+}
